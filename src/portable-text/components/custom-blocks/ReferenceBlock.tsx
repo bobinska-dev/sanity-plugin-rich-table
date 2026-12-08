@@ -7,13 +7,13 @@ import groq, {defineQuery} from 'groq'
 import {ComponentType, CSSProperties, useEffect, useState} from 'react'
 import {Subscription} from 'rxjs'
 import {
-  DocumentStatusIndicator,
   getPublishedId,
   PortableTextBlock,
   useClient,
-  useEditState,
+  useDocumentVersions,
   usePerspective,
 } from 'sanity'
+import {DocumentVersionsStatusIndicator} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
 
 import {PREVIEW_SIZE} from '../../configs/renderer/renderBlock'
 
@@ -47,12 +47,9 @@ const ReferenceBlock: ComponentType<BlockRenderProps> = (props) => {
 
   // Document status (draft / published / edited) of the referenced document, so
   // the preview mirrors Sanity's native reference status dot. A reference stores
-  // the published id; the type comes from the resolved doc or the first allowed
-  // target type.
+  // the published id.
   const publishedId = value._ref ? getPublishedId(value._ref) : ''
-  const refTypeName =
-    (refDoc?._type as string | undefined) ?? (refSchemaTypes?.[0]?.name as string | undefined) ?? ''
-  const editState = useEditState(publishedId, refTypeName)
+  const {versions} = useDocumentVersions({documentId: publishedId})
 
   const getPreviewConfigs = () => {
     // since a reference will only show the preview of the referenced document we need to check the ref schemaTypes for the preview select and prepare functions
@@ -254,12 +251,9 @@ const ReferenceBlock: ComponentType<BlockRenderProps> = (props) => {
         </Stack>
         {/* Status dot (draft / published / edited) right-aligned, like Sanity's
             default reference preview. */}
-        {value._ref && (editState.draft || editState.published) && (
+        {value._ref && versions.length > 0 && (
           <Box flex="none">
-            <DocumentStatusIndicator
-              draft={editState.draft ?? undefined}
-              published={editState.published ?? undefined}
-            />
+            <DocumentVersionsStatusIndicator documentVersions={versions} />
           </Box>
         )}
       </Flex>

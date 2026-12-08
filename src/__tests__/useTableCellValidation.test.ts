@@ -4,7 +4,7 @@ import {beforeEach, describe, expect, it, vi} from 'vitest'
 
 // The document pane is the marker source; make its validation list controllable.
 let mockValidation: ValidationMarker[] = []
-vi.mock('sanity/structure', () => ({
+vi.mock('sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure', () => ({
   useDocumentPane: () => ({validation: mockValidation}),
 }))
 
@@ -21,6 +21,8 @@ vi.mock('sanity', () => ({
         return `[${JSON.stringify(seg)}]`
       })
       .join(''),
+}))
+vi.mock('@sanity/types', () => ({
   isValidationErrorMarker: (m: {level: string}) => m.level === 'error',
   isValidationWarningMarker: (m: {level: string}) => m.level === 'warning',
   isKeySegment: (seg: unknown) => Boolean(seg && typeof seg === 'object' && '_key' in seg),

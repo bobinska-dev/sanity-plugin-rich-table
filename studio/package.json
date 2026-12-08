@@ -7,13 +7,13 @@
     "dev": "sanity dev"
   },
   "dependencies": {
-    "@sanity/vision": "^6.3.0",
-    "react": "^19.2.7",
-    "react-dom": "^19.2.7",
+    "@sanity/vision": "^7.0.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
     "react-is": "^19.2.7",
-    "sanity": "^6.3.0",
+    "sanity": "^7.0.0",
     "sanity-plugin-rich-table": "workspace:*",
-    "styled-components": "^6.4.3"
+    "styled-components": "^6.7.0"
   },
   "devDependencies": {
     "@types/react": "^19.2.14",

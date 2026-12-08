@@ -30,7 +30,7 @@ describe('content schema', () => {
     const blockMember = content.of.find((member) => member.type === 'block')
     // The default `content` block member intentionally does not set `oneLine`,
     // since `oneLine: false` is already the default — table cells allow multi-line content.
-    const options = blockMember?.options as {oneLine?: boolean} | undefined
+    const options = (blockMember as {options?: {oneLine?: boolean}} | undefined)?.options
     expect(options?.oneLine).not.toBe(true)
   })
 })

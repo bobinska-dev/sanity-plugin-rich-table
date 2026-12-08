@@ -8,6 +8,22 @@ packages:
 allowBuilds:
   esbuild: true
 
+# pnpm 11 rejects packages published less than a day ago (`minimumReleaseAge`).
+# These Sanity 6.28.0 / 7.0.0 release packages in the lockfile are newer than
+# that; the entries can go once they are a day old (after 2026-12-09 16:13 UTC).
+minimumReleaseAgeExclude:
+  - '@sanity/access-ui@7.0.0'
+  - '@sanity/diff@7.0.0'
+  - '@sanity/mutator@7.0.0'
+  - '@sanity/schema@7.0.0'
+  - '@sanity/types@6.28.0'
+  - '@sanity/types@7.0.0'
+  - '@sanity/util@7.0.0'
+  - '@sanity/validation@7.0.0'
+  - '@sanity/vision@7.0.0'
+  - groq@7.0.0
+  - sanity@7.0.0
+
 # Dependency overrides live here (NOT package.json's `pnpm.overrides`): pnpm 11 in
 # CI reads workspace settings from pnpm-workspace.yaml, so overrides in package.json
 # were applied by local pnpm 10 but ignored by CI's pnpm 11 → `--frozen-lockfile`
@@ -21,7 +37,7 @@ allowBuilds:
 #   a draft; fixed in 12.0.9 (semantic-release/github#1224). Pinned transitively
 #   (12.0.6) via @sanity/semantic-release-preset, so this override is what applies.
 overrides:
-  react: ^19.2.7
-  react-dom: ^19.2.7
+  react: ^19.3.1
+  react-dom: ^19.3.1
   vite: ^8.1.3
   '@semantic-release/github': '^12.0.9'
