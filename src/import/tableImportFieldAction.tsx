@@ -1,12 +1,7 @@
 import {UploadIcon} from '@sanity/icons'
+import {isIndexSegment, isKeySegment} from '@sanity/types'
 import {useCallback, useMemo} from 'react'
-import {
-  defineDocumentFieldAction,
-  type DocumentFieldActionItem,
-  isIndexSegment,
-  isKeySegment,
-  pathToString,
-} from 'sanity'
+import {defineDocumentFieldAction, type DocumentFieldActionItem, pathToString} from 'sanity'
 
 import {useTableImportRegistry} from './TableImportContext'
 
