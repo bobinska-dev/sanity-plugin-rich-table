@@ -22,6 +22,11 @@ export default styled(Box)<{
       ? `repeat(${props.$maxRows}, ${props.$cellSize}px);`
       : 'repeat(1, auto);'};
 
+  /* The max sizes are computed from the cells alone, so keep the padding outside
+     them. With @sanity/ui's border-box the padding ate into the max height and the
+     last row spilled over the "Selected / Clear" footer. Larger pickers scroll. */
+  box-sizing: content-box;
+  overflow: auto;
   max-width: ${(props) => props.$maxWidth}px;
   max-height: ${(props) => props.$maxHeight}px;
 `
