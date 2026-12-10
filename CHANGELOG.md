@@ -5,6 +5,13 @@
 All notable changes to this project will be documented in this file. See
 [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [3.0.1](https://github.com/bobinska-dev/sanity-plugin-rich-table/compare/v3.0.0...v3.0.1) (2026-12-10)
+
+### Bug Fixes
+
+- keep the table size picker clear of its footer ([0e075ab](https://github.com/bobinska-dev/sanity-plugin-rich-table/commit/0e075abb8984946928460594c446f9d268c26ee9))
+- let optional rich table fields stay empty ([aa3da78](https://github.com/bobinska-dev/sanity-plugin-rich-table/commit/aa3da78d3828d8651d74074ee79226b64c52df00)), closes [#46](https://github.com/bobinska-dev/sanity-plugin-rich-table/issues/46)
+
 ## [3.0.0](https://github.com/bobinska-dev/sanity-plugin-rich-table/compare/v2.2.3...v3.0.0) (2026-12-10)
 
 ### ⚠ BREAKING CHANGES
