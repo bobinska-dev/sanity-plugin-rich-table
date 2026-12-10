@@ -17,6 +17,7 @@ import RichTableInput from '../components/RichTableInput'
 import RichTableItem from '../components/RichTableItem'
 import {ColumnHeader} from './columnHeader.object'
 import {RichTableRowType} from './row.object'
+import {atLeastOneRow} from './rowsValidation'
 
 export interface RichTableType {
   rows: Array<RichTableRowType> | undefined
@@ -46,7 +47,7 @@ export default defineType({
       name: 'rows',
       title: 'Rows',
       type: 'array',
-      validation: (Rule) => Rule.min(1).error('A table must have at least one row.').required(),
+      validation: (Rule) => Rule.custom(atLeastOneRow),
       of: [
         defineArrayMember({
           name: 'row',
@@ -125,7 +126,7 @@ export const defineRichTableObject = ({
         name: 'rows',
         title: 'Rows',
         type: 'array',
-        validation: (Rule) => Rule.min(1).error('A table must have at least one row.').required(),
+        validation: (Rule) => Rule.custom(atLeastOneRow),
         of: [
           defineArrayMember({
             name: 'row',
