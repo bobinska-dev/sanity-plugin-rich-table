@@ -5,6 +5,16 @@
 All notable changes to this project will be documented in this file. See
 [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [3.0.0](https://github.com/bobinska-dev/sanity-plugin-rich-table/compare/v2.2.3...v3.0.0) (2026-12-10)
+
+### ⚠ BREAKING CHANGES
+
+- support Sanity Studio v6 and v7
+
+### Features
+
+- support Sanity Studio v6 and v7 ([edd322c](https://github.com/bobinska-dev/sanity-plugin-rich-table/commit/edd322c17c34e65e33d0ff599643573ff7d9d0c7))
+
 ## [2.2.3](https://github.com/bobinska-dev/sanity-plugin-rich-table/compare/v2.2.2...v2.2.3) (2026-07-15)
 
 ### Bug Fixes
