@@ -1,3 +1,5 @@
+import {fileURLToPath} from 'node:url'
+
 import {defineCliConfig} from 'sanity/cli'
 import tsconfigPaths from 'vite-tsconfig-paths'
 
@@ -21,11 +23,19 @@ export default defineCliConfig({
     // `react/compiler-runtime`, so alias the shim to it. `optimizeDeps.exclude` keeps
     // Vite's dep optimizer from pre-bundling (and baking in) the shim before the alias
     // applies. `sanity build` already loads the guard-free production runtime.
+    //
+    // Vite 8 (Studio 7) pre-bundles the CommonJS `react/compiler-runtime` with only a
+    // default export, so both specifiers point at a tiny ESM shim that re-exports `c`.
     resolve: {
-      alias: [{find: /^react-compiler-runtime$/, replacement: 'react/compiler-runtime'}],
+      alias: [
+        {
+          find: /^react-compiler-runtime$|^react\/compiler-runtime$/,
+          replacement: fileURLToPath(new URL('./reactCompilerRuntime.ts', import.meta.url)),
+        },
+      ],
     },
     optimizeDeps: {
-      exclude: ['react-compiler-runtime'],
+      exclude: ['react-compiler-runtime', 'react/compiler-runtime'],
     },
   },
   deployment: {autoUpdates: true, appId: 'ht6614qoqyekhpzqpywph959'},
