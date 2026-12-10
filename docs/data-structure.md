@@ -21,7 +21,7 @@ This means that an "empty" cell will still have a `content` field with an empty 
 - Type: `object`
 - Purpose: container for the table data and UI flags.
 - Fields:
-  - `rows` (array, required, min 1): array of `row` objects (stored with `_type: 'row'`). Validation enforces at least one row.
+  - `rows` (array): array of `row` objects (stored with `_type: 'row'`). Validation requires at least one row for array members and Portable Text blocks, and for object fields once the table has columns or rows. An untouched object field may stay empty.
   - `columnHeaders` (array, optional): array of `columnHeader` objects.
   - `hasColumnTitles` (boolean): UI flag, initial value `true`.
   - `hasRowTitles` (boolean): UI flag, initial value `true`.
@@ -82,7 +82,7 @@ This means that an "empty" cell will still have a `content` field with an empty 
 
 ## Constraints & Notes
 
-- `rows` is required and must contain at least one row; individual rows may have differing `cells` lengths — the schema does not enforce a uniform column count.
+- `rows` must contain at least one row once a table exists (see above); an untouched optional object field may have no `rows`. Individual rows may have differing `cells` lengths — the schema does not enforce a uniform column count.
 - `columnHeaders` map to column positions using `cellIndex`. Consumers should handle missing headers or mismatched counts gracefully.
 - `content` for each cell uses the portable text block schema; renderers should expect an array of portable text blocks.
 - Custom input and block components are registered on the `richTable` type to provide a table-specific editor and block rendering.

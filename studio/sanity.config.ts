@@ -66,6 +66,18 @@ export default defineConfig({
             // Per-instance validation on an object field.
             validation: richTableRules().minRows(2).requireColumnTitles(),
           }),
+          // Issue #46 repro: optional tables must be publishable while left empty.
+          defineField({
+            name: 'optionalTable',
+            title: 'Optional table (no validation, issue #46)',
+            type: 'richTable',
+          }),
+          defineField({
+            name: 'optOutTable',
+            title: 'Optional table (minRows(0), issue #46)',
+            type: 'richTable',
+            validation: richTableRules().minRows(0),
+          }),
           defineField({
             name: 'myRichTables',
             title: 'My Richest of Tables',

@@ -80,6 +80,38 @@ The plugin ships two lines. **2.x** targets Sanity 6 and is the `latest` release
 > })
 > ```
 >
+> **Studio 7 (Vite 8):** the alias above makes `sanity dev` crash on load with `does not provide an export named 'c'`, because Vite 8 pre-bundles React's CommonJS `react/compiler-runtime` with only a default export. Point both specifiers at a small ESM file instead:
+>
+> ```ts
+> // reactCompilerRuntime.ts (next to sanity.cli.ts)
+> import React from 'react'
+>
+> const runtime = (React as unknown as {__COMPILER_RUNTIME: {c: (size: number) => unknown[]}})
+>   .__COMPILER_RUNTIME
+>
+> export const c = (size: number): unknown[] => runtime.c(size)
+> ```
+>
+> ```ts
+> // sanity.cli.ts
+> import {fileURLToPath} from 'node:url'
+>
+> export default defineCliConfig({
+>   // …
+>   vite: {
+>     resolve: {
+>       alias: [
+>         {
+>           find: /^react-compiler-runtime$|^react\/compiler-runtime$/,
+>           replacement: fileURLToPath(new URL('./reactCompilerRuntime.ts', import.meta.url)),
+>         },
+>       ],
+>     },
+>     optimizeDeps: {exclude: ['react-compiler-runtime', 'react/compiler-runtime']},
+>   },
+> })
+> ```
+>
 > To help you spot this, when your schema nests a rich table in a Portable Text field the plugin prints a one-time `console.error` hint in `sanity dev` if the `useMemoCache` warning fires. It's dev-only and points at this fix; disable it with `richTablePlugin({devConsoleHint: false})`.
 
 ## Migrating from 1.x
@@ -257,6 +289,23 @@ defineArrayMember({
   name: 'richTableBlock',
   type: 'richTableBlock',
   validation: richTableRules().requireRowTitles().requireColumnTitles(),
+})
+```
+
+### Built-in rule: at least one row
+
+Out of the box, a table needs at least one row once it exists in the content:
+
+- **Array members and Portable Text blocks** always need at least one row, since an editor inserted them on purpose.
+- **Object fields** can stay empty. A new document creates the field automatically, so an untouched table is allowed and the field is optional. As soon as the table has columns or rows, it needs at least one row.
+
+To make a table field required, add `richTableRules().minRows(1)`:
+
+```ts
+defineField({
+  name: 'myRichTable',
+  type: 'richTable',
+  validation: richTableRules().minRows(1),
 })
 ```
 
